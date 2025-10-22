@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>¿Estás viendo lo mismo que yo?</title>
+  <style>
+    html,body{height:100%;margin:0}
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#000;
+      color:#fff;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+    }
+    .container{text-align:center}
+    .clock{
+      width:260px;height:260px;
+      display:inline-block;
+      cursor:pointer;
+      position:relative;
+    }
+    .face{
+      width:100%;height:100%;
+      border-radius:50%;
+      background:radial-gradient(circle at 50% 45%, #111 0%, #000 60%);
+      box-shadow:0 6px 30px rgba(0,0,0,.9) inset, 0 8px 30px rgba(255,255,255,.02);
+      border:4px solid rgba(255,255,255,.05);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .marker{
+      position:absolute;
+      width:6px;height:18px;
+      background:rgba(255,255,255,.08);
+      top:18px;left:50%;
+      transform-origin:50% 120px;
+    }
+    .hand{
+      position:absolute;
+      left:50%;top:50%;
+      transform-origin:50% 100%;
+      border-radius:4px;
+      background:#fff;
+    }
+    .hour{
+      width:8px;height:70px;
+      transform:translate(-50%,-100%) rotate(97.5deg); /* 3:15 exacto */
+      opacity:0.95;
+    }
+    .minute{
+      width:4px;height:100px;
+      transform:translate(-50%,-100%) rotate(180deg); /* 15 minutos */
+      opacity:0.9;
+    }
+    .pin{
+      position:absolute;
+      left:50%;top:50%;
+      width:14px;height:14px;
+      background:#fff;border-radius:50%;
+      transform:translate(-50%,-50%);
+      box-shadow:0 0 0 4px rgba(255,255,255,.03);
+    }
+    .time-text{
+      margin-top:20px;
+      font-weight:600;
+      font-size:20px;
+      letter-spacing:0.3px;
+    }
+    .clock:focus{
+      outline:3px solid rgba(255,255,255,.1);
+      outline-offset:8px;
+    }
+    @media (max-width:420px){
+      .clock{width:200px;height:200px}
+      .time-text{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="clock" class="clock" role="button" tabindex="0"
+         aria-label="Reloj detenido a las 3:15. Haz clic para abrir TikTok">
+      <div class="face" aria-hidden="true">
+        <div class="hand hour"></div>
+        <div class="hand minute"></div>
+        <div class="pin"></div>
+      </div>
+    </div>
+    <div class="time-text">¿Estás viendo lo mismo que yo?</div>
+  </div>
+
+  <script>
+    // Agrega las 12 marcas del reloj
+    (function(){
+      const face = document.querySelector('.face');
+      for(let i=0;i<12;i++){
+        const m = document.createElement('div');
+        m.className='marker';
+        m.style.transform = `translateX(-50%) rotate(${i*30}deg)`;
+        face.appendChild(m);
+      }
+    })();
+
+    // Abre el enlace al hacer clic
+    const clock = document.getElementById('clock');
+    clock.addEventListener('click', () => {
+      window.open('https://www.tiktok.com/@franciscohernndez9180?_t=ZS-90kb6kFJgJj&_r=1', '_blank');
+    });
+    clock.addEventListener('keydown', e => {
+      if(e.key==='Enter' || e.key===' '){
+        e.preventDefault();
+        window.open('https://www.tiktok.com/@franciscohernndez9180?_t=ZS-90kb6kFJgJj&_r=1', '_blank');
+      }
+    });
+  </script>
+</body>
+</html>
